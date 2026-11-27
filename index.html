@@ -19,6 +19,7 @@
             box-sizing: border-box;
             margin: 0;
             padding: 0;
+            -webkit-tap-highlight-color: transparent;
         }
 
         body {
@@ -42,14 +43,16 @@
             justify-content: center;
             align-items: center;
             text-align: center;
-            z-index: 100;
-            transition: opacity 0.8s ease, visibility 0.8s ease;
+            z-index: 9999;
+            pointer-events: auto;
+            transition: opacity 0.45s ease, visibility 0.45s ease;
             padding: 24px;
         }
 
         #cover.hidden {
             opacity: 0;
             visibility: hidden;
+            pointer-events: none;
         }
 
         .cover-badge {
@@ -64,7 +67,7 @@
 
         .open-btn {
             margin-top: 28px;
-            padding: 13px 36px;
+            padding: 14px 38px;
             background: linear-gradient(135deg, var(--gold), #a6821e);
             color: #0f0e0c;
             font-weight: 700;
@@ -73,6 +76,9 @@
             font-size: 1.05rem;
             font-family: inherit;
             cursor: pointer;
+            touch-action: manipulation;
+            position: relative;
+            z-index: 10000;
             box-shadow: 0 6px 24px rgba(212, 175, 55, 0.35);
             animation: pulse 2.2s infinite;
         }
@@ -320,59 +326,4 @@
             text-decoration: none;
             padding: 12px 18px;
             border-radius: 12px;
-            font-weight: 600;
-            font-size: 0.94rem;
-            transition: 0.25s ease;
-        }
-
-        .btn-map {
-            background: linear-gradient(135deg, var(--gold), #b08924);
-            color: #0f0e0c;
-        }
-
-        .footer-note {
-            margin-top: 22px;
-            font-size: 0.84rem;
-            color: var(--text-muted);
-        }
-    </style>
-</head>
-<body>
-
-    <!-- دوگمەی مۆسیقای باکگراوند -->
-    <button class="music-btn" id="musicBtn" onclick="toggleMusic()">🎵 مۆسیقا</button>
-    <audio id="bgMusic" loop>
-        <source src="music.mp3" type="audio/mpeg">
-    </audio>
-
-    <!-- شاشەی سەرەتا -->
-    <div id="cover">
-        <div class="cover-badge">بانگێشتنامەی تایبەت</div>
-        <h1 style="font-family: 'Noto Naskh Arabic', serif; font-size: 2.2rem; color: var(--gold-light);">ئاهەنگی هاوسەرگیری</h1>
-        <button class="open-btn" onclick="openCard()">کردنەوەی بانگێشتنامە ✉️</button>
-    </div>
-
-    <!-- ناوەڕۆکی کارت -->
-    <div class="card">
-        <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
-        <p class="intro-text">
-            بە خۆشحاڵییەوە بانگێشتتان دەکەین بۆ ئامادەبوون لە شەوی ئاهەنگی هاوسەرگیریمان:
-        </p>
-
-        <div class="photo-frame">
-            <img src="photo.jpg" alt="وێنەی محمد و ئاڤان" onerror="this.style.display='none'">
-        </div>
-
-        <div class="names">
-            محمد
-            <span class="amp">&</span>
-            ئاڤان
-        </div>
-
-        <div class="divider"></div>
-
-        <!-- ژمێرەری پێچەوانە -->
-        <div class="countdown">
-            <div class="time-box"><span id="days">00</span><small>ڕۆژ</small></div>
-            <div class="time-box"><span id="hours">00</span><small>کاتژمێر</small></div>
-            <div class="time-box"><span id="minutes">00</span><small>خولەک</small></div>
+            font-weight: 6
