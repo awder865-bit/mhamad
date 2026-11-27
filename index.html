@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بانگێشتنامەی هاوسەرگیری - محمد & ئاڤان</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&family=Vazirmatn:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #d4af37;
+            --gold-light: #f3e5ab;
+            --dark-bg: #0f0e0c;
+            --card-bg: #181612;
+            --text-main: #f5f2eb;
+            --text-muted: #b5ad9c;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background: radial-gradient(circle at top, #242018, var(--dark-bg) 70%);
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 16px;
+        }
+
+        /* شاشەی سەرەتا */
+        #cover {
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(160deg, #0b0a08 0%, #1f1a11 50%, #0b0a08 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            z-index: 100;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+            padding: 24px;
+        }
+
+        #cover.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .cover-badge {
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            color: var(--gold);
+            padding: 6px 18px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            margin-bottom: 14px;
+        }
+
+        .open-btn {
+            margin-top: 28px;
+            padding: 13px 36px;
+            background: linear-gradient(135deg, var(--gold), #a6821e);
+            color: #0f0e0c;
+            font-weight: 700;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.05rem;
+            font-family: inherit;
+            cursor: pointer;
+            box-shadow: 0 6px 24px rgba(212, 175, 55, 0.35);
+            animation: pulse 2.2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* دوگمەی مۆسیقا */
+        .music-btn {
+            position: fixed;
+            top: 18px;
+            left: 18px;
+            z-index: 50;
+            background: rgba(24, 22, 18, 0.85);
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            padding: 8px 14px;
+            border-radius: 25px;
+            font-family: inherit;
+            font-size: 0.85rem;
+            cursor: pointer;
+            backdrop-filter: blur(6px);
+        }
+
+        /* کارتی سەرەکی */
+        .card {
+            background: var(--card-bg);
+            width: 100%;
+            max-width: 450px;
+            border-radius: 24px;
+            border: 1.5px solid rgba(212, 175, 55, 0.65);
+            padding: 34px 24px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+            position: relative;
+        }
+
+        .card::before {
+            content: "";
+            position: absolute;
+            inset: 9px;
+            border: 1px solid rgba(212, 175, 55, 0.22);
+            border-radius: 18px;
+            pointer-events: none;
+        }
+
+        .bismillah {
+            font-family: 'Noto Naskh Arabic', serif;
+            color: var(--gold);
+            font-size: 1.35rem;
+            margin-bottom: 12px;
+        }
+
+        .intro-text {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            line-height: 1.8;
+            margin-bottom: 18px;
+        }
+
+        /* چوارچێوەی وێنە */
+        .photo-frame {
+            width: 135px;
+            height: 135px;
+            margin: 0 auto 16px;
+            border-radius: 50%;
+            border: 2px solid var(--gold);
+            padding: 4px;
+            background: rgba(212, 175, 55, 0.08);
+            overflow: hidden;
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .names {
+            font-family: 'Noto Naskh Arabic', serif;
+            font-size: 2.3rem;
+            font-weight: 700;
+            color: var(--gold-light);
+            line-height: 1.3;
+        }
+
+        .amp {
+            display: block;
+            font-size: 1.4rem;
+            color: var(--gold);
+            margin: 2px 0;
+        }
+
+        .divider {
+            width: 65%;
+            height: 1px;
+            background: linear-gradient(to right, transparent, var(--gold), transparent);
+            margin: 20px auto;
+        }
+
+        /* ژمێرەری پێچەوانە */
+        .countdown {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin: 18px 0;
+        }
+
+        .time-box {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            border-radius: 12px;
+            padding: 10px 6px;
+        }
+
+        .time-box span {
+            display: block;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--gold);
+        }
+
+        .time-box small {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+        }
+
+        /* وردەکاری کات و شوێن */
+        .details {
+            background: rgba(212, 175, 55, 0.06);
+            border: 1px solid rgba(212, 175, 55, 0.18);
+            padding: 16px;
+            border-radius: 14px;
+            margin: 18px 0;
+            line-height: 2;
+            font-size: 0.94rem;
+        }
+
+        .details strong {
+            color: var(--gold);
+        }
+
+        /* خانەی نووسینی ناوی میوان و پیرۆزبایی لەناو کارتەکە */
+        .guest-box {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            border-radius: 14px;
+            padding: 16px;
+            margin-top: 18px;
+            text-align: right;
+            position: relative;
+            z-index: 2;
+        }
+
+        .guest-box label {
+            display: block;
+            font-size: 0.88rem;
+            color: var(--gold-light);
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+
+        .guest-input, .guest-textarea {
+            width: 100%;
+            background: #110f0c;
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            border-radius: 10px;
+            padding: 10px 12px;
+            color: var(--text-main);
+            font-family: inherit;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+            outline: none;
+        }
+
+        .guest-input:focus, .guest-textarea:focus {
+            border-color: var(--gold);
+        }
+
+        .guest-textarea {
+            resize: none;
+            height: 68px;
+        }
+
+        .btn-submit-guest {
+            width: 100%;
+            padding: 11px 16px;
+            background: linear-gradient(135deg, var(--gold), #b08924);
+            color: #0f0e0c;
+            border: none;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.92rem;
+            font-family: inherit;
+            cursor: pointer;
+        }
+
+        .guest-confirmation {
+            margin-top: 10px;
+            font-size: 0.86rem;
+            color: var(--gold-light);
+            background: rgba(212, 175, 55, 0.12);
+            padding: 9px 12px;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .guest-list {
+            margin-top: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            max-height: 150px;
+            overflow-y: auto;
+        }
+
+        .guest-item {
+            background: rgba(255, 255, 255, 0.04);
+            border-right: 3px solid var(--gold);
+            padding: 8px 10px;
+            border-radius: 8px;
+            font-size: 0.84rem;
+            line-height: 1.5;
+        }
+
+        .guest-item strong {
+            color: var(--gold);
+            display: block;
+        }
+
+        /* دوگمەی نەخشە */
+        .actions {
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+            margin-top: 18px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .btn {
+            text-decoration: none;
+            padding: 12px 18px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.94rem;
+            transition: 0.25s ease;
+        }
+
+        .btn-map {
+            background: linear-gradient(135deg, var(--gold), #b08924);
+            color: #0f0e0c;
+        }
+
+        .footer-note {
+            margin-top: 22px;
+            font-size: 0.84rem;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- دوگمەی مۆسیقای باکگراوند -->
+    <button class="music-btn" id="musicBtn" onclick="toggleMusic()">🎵 مۆسیقا</button>
+    <audio id="bgMusic" loop>
+        <source src="music.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- شاشەی سەرەتا -->
+    <div id="cover">
+        <div class="cover-badge">بانگێشتنامەی تایبەت</div>
+        <h1 style="font-family: 'Noto Naskh Arabic', serif; font-size: 2.2rem; color: var(--gold-light);">ئاهەنگی هاوسەرگیری</h1>
+        <button class="open-btn" onclick="openCard()">کردنەوەی بانگێشتنامە ✉️</button>
+    </div>
+
+    <!-- ناوەڕۆکی کارت -->
+    <div class="card">
+        <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
+        <p class="intro-text">
+            بە خۆشحاڵییەوە بانگێشتتان دەکەین بۆ ئامادەبوون لە شەوی ئاهەنگی هاوسەرگیریمان:
+        </p>
+
+        <div class="photo-frame">
+            <img src="photo.jpg" alt="وێنەی محمد و ئاڤان" onerror="this.style.display='none'">
+        </div>
+
+        <div class="names">
+            محمد
+            <span class="amp">&</span>
+            ئاڤان
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- ژمێرەری پێچەوانە -->
+        <div class="countdown">
+            <div class="time-box"><span id="days">00</span><small>ڕۆژ</small></div>
+            <div class="time-box"><span id="hours">00</span><small>کاتژمێر</small></div>
+            <div class="time-box"><span id="minutes">00</span><small>خولەک</small></div>
